@@ -24,7 +24,8 @@ return {
   {
     "mrcjkb/haskell-tools.nvim",
     version = "^4", 
-    lazy = false,
+    lazy = true,
+    ft = { 'haskell', 'lhaskell', 'cabal', 'cabalproject' },
     
     config = function()
       vim.g.haskell_tools = {
@@ -35,6 +36,15 @@ return {
         hls = {
           debug = false,
           capabilities = require('blink.cmp').get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities()),
+
+          settings = {
+            haskell = {
+              formattingProvider = "ormolu",
+              plugin = {
+                stan = { globalOn = false },
+              }
+            }
+          },
 
           on_attach = function(client, bufnr)
             local ht = require('haskell-tools')

@@ -14,6 +14,8 @@ bspc config split_ratio          0.6
 bspc config borderless_monocle   true
 bspc config focus_follows_pointer true
 bspc config pointer_follows_monitor true
+bspc config top_padding 30
+bspc config window_gap 3
 
 bspc config active_border_color "#C3AB93"
 bspc config focused_border_color "#C3AB93"
@@ -28,31 +30,27 @@ bspc monitor -f $(bspc query -M | head -n1)
 bspc config external_rules_command $HOME/.config/bspwm/external-rules.sh
 
 # rules
-bspc rule -a Thunar state=floating center=on rectangle=1000x600+0+0
 bspc rule -a pavucontrol state=floating center=on rectangle=1000x600+0+0
 bspc rule -a Blueman-manager state=floating center=on rectangle=1000x600+0+0
 bspc rule -a GParted state=floating sticky=on center=on rectangle=1000x600+0+0
 bspc rule -a Alarm-clock-applet state=floating sticky=on center=on rectangle=500x500+0+0
 bspc rule -a Gsimplecal state=floating center=on rectangle=500x200+0+0
-bspc rule -a mplayer2 state=floating
 bspc rule -a Kupfer.py focus=on
+bspc rule -a Sone state=tiled focus=on
 bspc rule -a Screenkey manage=off
 bspc rule -a solanum state=floating sticky=on rectangle=300x200+0+0 center=on
-bspc rule -a Evince state=floating center=on
 bspc rule -a deno state=tiling
 
 
 # Disable screensaver
-# xset s off
-# xset -dpms
+ xset s off
+ xset -dpms
 # xset s noblank
 
 #screensaver configuration
-#xautolock -time 10 -locker "~/.config/bspwm/scripts/lock.sh" -corners ---- &
-xss-lock --transfer-sleep-lock -- ~/.config/bspwm/scripts/lock.sh &
+xss-lock -- ~/.config/bspwm/scripts/lock.sh &
 
 # Keyboard con
-xset r rate 260 55 # Set keyboard repeat rate
 setxkbmap br &
 
 # applications
@@ -61,4 +59,6 @@ numlockx &
 dunst &
 greenclip daemon &
 alarm-clock-applet --gapplication-service &
-/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 & #Starts the Polkit authentication agent for graphical permissions
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 & 
+pgrep -x easyeffects > /dev/null || easyeffects --gapplication-service &
+#Starts the Polkit authentication agent for graphical permissions

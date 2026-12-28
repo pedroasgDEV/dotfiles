@@ -3,8 +3,8 @@
 ICON_ON="󰂯"
 ICON_OFF="󰂲"
 
-if echo "show" | bluetoothctl | grep -q "Powered: yes"; then
-    connected_devices=$(echo "devices Connected" | bluetoothctl | grep "Device" | wc -l)
+if bluetoothctl --timeout 2 show < /dev/null | grep -q "Powered: yes"; then
+    connected_devices=$(bluetoothctl --timeout 2 devices Connected < /dev/null | grep -c "^Device")
     
     if [ "$connected_devices" -gt 0 ]; then
         echo "$ICON_ON $connected_devices"

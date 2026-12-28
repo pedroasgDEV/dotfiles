@@ -52,7 +52,7 @@ super + shift + {1-9,0}
 
 # Lock the screen
 super + l
-    bash ~/.config/bspwm/scripts/lock.sh
+    bash .config/bspwm/scripts/lock.sh
 
 # Open Neovim inside WezTerm
 super + c
@@ -99,20 +99,8 @@ XF86AudioMute
     pamixer -t
 
 # Mute/unmute the microphone
-XF86AudioMicMute
+{XF86AudioMicMute, alt + XF86AudioMute}
     pamixer --default-source -t
-
-# Play/Stop
-XF86AudioPlay
-    playerctl play-pause
-
-# Next track
-XF86AudioNext
-    playerctl next
-
-# Last track
-XF86AudioPrev
-    playerctl previous
 
 # Increase brightness
 XF86MonBrightnessUp
@@ -138,10 +126,6 @@ super + alt + Up
 super + alt + Down
     xsct 3500
 
-# Printscreen 
-super + Print
-    flameshot gui &
-
 # Reconfigure the Monitors
 super + alt + m
     ~/.config/bspwm/scripts/monitor_setup.sh
@@ -157,3 +141,27 @@ super + p
 # Help
 super + h
     ~/.config/rofi/scripts/sxhkd_helper.sh | rofi -dmenu -i -p "Keybindings" -l 1g0 -markup-rows -sep '\0'
+
+# Play/Stop
+{XF86AudioPlay, super + ctrl + Down}
+    playerctl play-pause 
+
+# Next track
+{XF86AudioNext, super + ctrl + Right}
+    playerctl next 
+
+# Last track
+{XF86AudioPrev, super + ctrl + Left}
+    playerctl previous 
+
+# Print screen
+{super + Print, super + ctrl + p}
+    maim -s | tee ~/Imagens/Screenshots/print_$(date +%Y-%m-%d_%H-%M-%S).png | xclip -selection clipboard -t image/png
+
+# Scroll para CIMA (Alt Gr + Page Up)
+mod5 + Prior
+    xdotool click 4
+
+# Scroll para BAIXO (Alt Gr + Page Down)
+mod5 + Next
+    xdotool click 5

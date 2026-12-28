@@ -1,26 +1,27 @@
 return {
   "lervag/vimtex",
-  lazy = false,
+  lazy = false, -- importante para carregar corretamente
   init = function()
-    vim.g.vimtex_view_method = 'general'
-    vim.g.vimtex_view_general_viewer = 'evince'
-
-    vim.g.vimtex_compiler_method = 'latexmk'
+    vim.g.vimtex_compiler_method = "latexmk"
 
     vim.g.vimtex_compiler_latexmk = {
+      build_dir = "build",
       options = {
-        '-shell-escape',
-        '-file-line-error',
-        '-synctex=1', -- Required for SyncTeX (PDF <-> Code)
-        '-interaction=nonstopmode',
+        "-pdf",
+        "-interaction=nonstopmode",
+        "-synctex=1",
+        "-file-line-error",
       },
     }
 
-    vim.g.vimtex_view_automatic = 1
+    vim.g.vimtex_view_method = "zathura"
 
     vim.g.vimtex_quickfix_ignore_filters = {
-      'Underfull \\hbox',
-      'Overfull \\hbox',
+      "LaTeX Warning: Label(s) may have changed",
     }
+
+    vim.g.vimtex_complete_enabled = 1
+
+    vim.opt.conceallevel = 1
   end,
 }

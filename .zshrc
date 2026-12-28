@@ -22,7 +22,6 @@ plugins=(
     tmuxinator
     httpie
     procs
-    poetry
 )
 
 source $ZSH/oh-my-zsh.sh
@@ -52,3 +51,12 @@ setopt appendhistory
 export PATH="$HOME/.local/bin:$PATH"
 export CM_CACHE="$HOME/.cache/clipmenu"
 export TERMINAL="wezterm"
+export PAGER="less -R"
+export GPG_TTY=$(tty)
+
+# Created by `pipx` on 2026-01-25 13:59:34
+export PATH="$PATH:/home/pedro/.local/bin"
+[ -f "$HOME/.ghcup/env" ] && source "$HOME/.ghcup/env"
+export PATH="$HOME/.ghcup/bin:$PATH"
+export PATH="<CAMINHO_BIN>:$PATH"
+export PATH="/home/pedro/R/x86_64-pc-linux-gnu-library/4.6/irace/bin:$PATH"

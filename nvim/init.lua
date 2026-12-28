@@ -10,3 +10,6 @@ vim.opt.termguicolors = true
 
 vim.lsp.set_log_level("ERROR")
 vim.diagnostic.config({ update_in_insert = false, })
+
+vim.opt.spell = true
+vim.opt.spelllang = { "pt_br", "en" }

@@ -9,8 +9,11 @@ scrot -o "$TMPBG"
 # Apply the blur effect
 convert "$TMPBG" -scale 10% -blur 0x2.5 -resize 1000% "$TMPBG"
 
+# Turn on DPMS and have it turn off the screen after 10 seconds.
+xset +dpms dpms 10 10 10
+
 # Lock the screen with the blurred image and Gruvbox colors
-i3lock \
+i3lock -n \
     --insidever-color=32302f00 \
     --insidewrong-color=32302f00 \
     --inside-color=32302f00 \
@@ -35,6 +38,9 @@ i3lock \
     --wrong-text="Access Denied" \
     --noinput-text="Empty" \
     -i "$TMPBG"
+
+# Turn off DPMS
+xset -dpms
 
 # Remove the temporary image upon unlocking
 rm "$TMPBG"

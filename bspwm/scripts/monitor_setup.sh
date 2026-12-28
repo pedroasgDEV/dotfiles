@@ -40,7 +40,7 @@ else
     bspc query -M | grep -v "$(bspc query -M -m $INTERNAL)" | xargs -I {} bspc monitor {} --remove
 fi
 
-feh --bg-scale "$HOME/Pictures/wallpapers/medalha.png" --image-bg "#23262d"
+feh --bg-scale "$HOME/Imagens/wallpapers/disco_elysium.jpg" --image-bg "#23262d"
 
 killall -q polybar
 while pgrep -u $UID -x polybar >/dev/null; do sleep 1; done
